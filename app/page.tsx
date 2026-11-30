@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CloudRain, Play, QrCode, Layers } from "lucide-react";
+import { ArrowRight, CloudRain, Play, QrCode, Layers, ScanSearch } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 
 // --- GLOBAL MOTION RHYTHM ---
@@ -186,24 +186,25 @@ export default function Home() {
               </div>
           </Link>
 
-          <Link href="/projects#smartqr" className="group block p-8 rounded-2xl bg-surface/80 dark:bg-gradient-to-br dark:from-surface/40 dark:to-surface/10 border border-primary/10 hover:border-primary/30 transition-all duration-500 shadow-sm hover:shadow-md dark:shadow-inner backdrop-blur-sm relative overflow-hidden">
-             <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="flex justify-between items-start mb-8 relative z-10">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-emerald-500 dark:text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-background transition-all duration-500">
-                <QrCode className="w-5 h-5" />
-              </div>
-              <div className="flex flex-col items-end gap-1 font-mono text-[10px] uppercase tracking-wider text-secondary/50 group-hover:text-emerald-500/70 transition-colors">
-                <span>Node: Active</span>
-                <span>Sync: 82ms</span>
-              </div>
-            </div>
-            <h3 className="text-xl font-medium text-primary mb-2 relative z-10">SmartQR</h3>
-            <p className="text-sm text-secondary leading-relaxed mb-6 relative z-10">Real-time restaurant operations platform built with Next.js and Supabase WebSockets.</p>
-            <div className="flex gap-2 relative z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-               <span className="text-[9px] font-mono border border-primary/20 px-2 py-0.5 rounded uppercase">WebSockets</span>
-               <span className="text-[9px] font-mono border border-primary/20 px-2 py-0.5 rounded uppercase">Supabase</span>
-            </div>
-          </Link>
+          <Link href="/projects#algolens" className="group block p-8 rounded-2xl bg-surface/80 dark:bg-gradient-to-br dark:from-surface/40 dark:to-surface/10 border border-primary/10 hover:border-primary/30 transition-all duration-500 shadow-sm hover:shadow-md dark:shadow-inner backdrop-blur-sm relative overflow-hidden">
+  <div className="absolute inset-0 bg-sky-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+  <div className="flex justify-between items-start mb-8 relative z-10">
+    <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center border border-sky-500/20 text-sky-500 dark:text-sky-400 group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-background transition-all duration-500">
+      <ScanSearch className="w-5 h-5" />
+    </div>
+    <div className="flex flex-col items-end gap-1 font-mono text-[10px] uppercase tracking-wider text-secondary/50 group-hover:text-sky-500/70 transition-colors">
+      <span>Marketplace: Live</span>
+      <span>Hook: sys.settrace</span>
+    </div>
+  </div>
+  <h3 className="text-xl font-medium text-primary mb-2 relative z-10">AlgoLens</h3>
+  <p className="text-sm text-secondary leading-relaxed mb-6 relative z-10">Interactive Python execution tracer and visual chalkboard for VS Code featuring live recursion trees, array diffs, and BFS graphs.</p>
+  <div className="flex flex-wrap gap-2 relative z-10 opacity-60 group-hover:opacity-100 transition-opacity">
+    <span className="text-[9px] font-mono border border-primary/20 px-2 py-0.5 rounded uppercase">TypeScript</span>
+    <span className="text-[9px] font-mono border border-primary/20 px-2 py-0.5 rounded uppercase">Python AST</span>
+    <span className="text-[9px] font-mono border border-primary/20 px-2 py-0.5 rounded uppercase">VS Code API</span>
+  </div>
+</Link>
         </div>
       </motion.section>
 

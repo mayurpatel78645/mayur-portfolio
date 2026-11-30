@@ -41,6 +41,45 @@ export default function Projects() {
         </div>
       </div>
 
+      {/* ALGOLENS VS CODE EXTENSION */}
+      <ProjectCaseStudy
+        type="algolens"
+        title="Mayur Patel's AlgoLens"
+        category="VS Code Extension & Python Runtime Introspection Engine"
+
+        problem="Stepping through algorithm loops in a traditional debugger exposes raw hex addresses and cluttered frames without showing the geometry of data structures, while web-based visualizers force learners to leave their editor and run disconnected code rather than their own Python implementation."
+
+        // APPLIED TRUE METRICS
+        metric={isTechnicalMode ? "Multi-Frame" : "VS Code Live"}
+        metricLabel={isTechnicalMode ? "sys.settrace + SVG Recursion Tree" : "Published Marketplace Extension"}
+        solution="A decoupled client-engine VS Code extension pairing a TypeScript Webview chalkboard with a Python sys.settrace runtime tracer. It validates syntax via ast.parse, captures deep-copied local frame snapshots across recursive calls, and renders live SVG recursion trees, array diffs, and BFS traversal graphs side-by-side in the editor."
+
+        executiveSummary="A live Visual Studio Code extension that turns Python algorithms into an interactive, step-by-step visual chalkboard—allowing students and developers to witness array mutations, graph traversals, and recursive call trees unfold directly beside their code."
+        isTechnicalMode={isTechnicalMode}
+        stack={["TypeScript", "VS Code API", "Python AST", "sys.settrace", "SVG", "HTML/CSS"]}
+        demoUrl="https://marketplace.visualstudio.com/items?itemName=mayur-patel-algolens-dev.mayur-patel-algolens"
+        githubUrl="https://github.com/mayurpatel78645/algolens_v2"
+        highlights={[
+          "Engineered a multi-frame Python execution tracer using sys.settrace and a virtual <algolens_user> compilation boundary to capture user functions and recursive helpers while isolating standard library internals.",
+          "Architected an extensible BaseAdapter pattern in Python paired with a STAGE_RENDERERS registry in TypeScript to cleanly scale across Sorting, Graph Traversal (BFS), and Divide & Conquer (Merge & Quick Sort).",
+          "Built a hybrid Live Recursion Tree + Call Stack SVG renderer that tracks node_id/parent_id relationships to display active execution paths (blue), suspended parent frames (amber), and solved return states (green).",
+          "Implemented heuristic array/index detection, consecutive snapshot diffing, and stdout stream redirection so user print() statements never corrupt JSON IPC telemetry."
+        ]}
+        tradeoffs={[
+          {
+            choice: "Runtime sys.settrace Introspection vs. Static AST Simulation",
+            reason: "Static AST simulation requires re-implementing Python semantics and breaks on custom user variations. Hooking directly into Python's runtime frames with copy.deepcopy(frame.f_locals) captures true execution behavior—including both slicing and in-place recursive implementations."
+          },
+          {
+            choice: "Hybrid Recursion Tree vs. Linear Call Stack Only",
+            reason: "A linear call stack hides sibling branches once frames pop, making divide-and-conquer merges hard to follow. Pairing the active stack path with a persistent SVG recursion tree preserves completed green subtrees alongside active blue frames."
+          }
+        ]}
+        media={[
+          { src: "merge_sort_demo.png", label: "Merge Sort Live Recursion Tree & Call Stack" },
+        ]}
+      />
+
       {/* DAILY WEATHER ALERT */}
         <ProjectCaseStudy 
         type="weather"
@@ -214,14 +253,14 @@ export default function Projects() {
           </div>
 
           <h3 className="text-xs font-mono uppercase tracking-widest text-accent mb-3">Active Research</h3>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-6">AI Job Copilot</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-6">Hybrid Quantum-Classical Transit Pooling Benchmark</h2>
 
           <p className="text-secondary leading-relaxed max-w-2xl mb-8">
-            Designing a modular AI system that analyzes job descriptions, computes candidate-job fit scores, and generates tailored resumes using strictly truthful user data. Currently architecting scalable backend pipelines using FastAPI, PostgreSQL, vector embeddings, and Playwright for intelligent automation.
+            Leading a 14-week empirical benchmark at Atharva University evaluating classical combinatorial solvers against hybrid quantum-classical optimization for last-mile passenger pooling at Mumbai Metro stations. Formulating multi-constraint ride-matching as Quadratic Unconstrained Binary Optimization (QUBO) models executed on D-Wave Quantum Processing Units (QPUs) and benchmarked against Google OR-Tools via an asynchronous FastAPI, Redis, and Celery pipeline.
           </p>
 
           <div className="flex flex-wrap gap-2.5">
-            {["FastAPI", "Vector Embeddings", "PostgreSQL", "Playwright", "LLM Orchestration"].map(tech => (
+            {["D-Wave QPU", "QUBO", "Google OR-Tools", "FastAPI", "Redis", "Celery"].map(tech => (
               <span key={tech} className="px-3 py-1.5 bg-surface dark:bg-background/50 border border-border-subtle rounded flex items-center text-[10px] uppercase tracking-wider text-secondary/70 font-mono cursor-default group-hover:border-border-strong transition-colors">
                 {tech}
               </span>
